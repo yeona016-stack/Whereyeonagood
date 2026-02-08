@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent: #ff6f91;
+  --soft: #ffd6e8;
+  --text: #5a2a3c;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fde2e4, #fff1f7);
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8em;
+}
+
+/* Buttons */
+button {
+  padding: 15px 35px;
+  font-size: 18px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: var(--accent);
+  color: white;
+}
+
+#noBtn {
+  background: #bbb;
+  color: white;
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  color: rgba(255, 111, 145, 0.4);
+  animation: float 6s infinite ease-in;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Gifts */
+.gifts {
+  display: none;
+  margin-top: 40px;
+}
+
+.gift-box {
+  width: 180px;
+  height: 180px;
+  background: var(--soft);
+  border-radius: 25px;
+  margin: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: 0.4s;
+}
+
+.gift-box:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.gift-content {
+  display: none;
+  margin-top: 20px;
+  animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Letter */
+.letter {
+  background: white;
+  padding: 25px;
+  max-width: 450px;
+  border-radius: 25px;
+}
+
+/* Photo */
+.photo {
+  width: 260px;
+  border-radius: 20px;
+  display: none;
+  margin-top: 15px;
+}
+
+.bouquet {
+  font-size: 45px;
+}
+
+/* Controls */
+.controls {
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>sweetie will you he my valentine? 💖</h1>
+
+<div>
+  <button id="yesBtn">Yes 💕</button>
+  <button id="noBtn">No?</button>
+</div>
+
+<!-- GIFTS -->
+<div class="gifts" id="gifts">
+
+  <!-- SONG -->
+  <div class="gift-box" onclick="openGift(1)">🎶 Our Song</div>
+  <div class="gift-content" id="gift1">
+    <!-- 🔁 REPLACE SONG LINK -->
+    <iframe style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/7qiZfU4dY1lWllzX7mPBI3"
+      width="300" height="80"
+      allow="autoplay; clipboard-write; encrypted-media;">
+    </iframe>
+  </div>
+
+  <!-- LETTER -->
+  <div class="gift-box" onclick="openGift(2)">💌 Letter</div>
+  <div class="gift-content" id="gift2">
+    <div class="letter" contenteditable="true">
+      My love,<br><br>
+      You are my favorite feeling, my safest place, and my forever.
+      Every day with you feels like magic I never want to lose.you are the best thing that happened to me.
+      i never ever wanna lose you!!!
+      <br><br>
+      Happy Valentine’s Day 💕
+    </div>
+  </div>
+
+  <!-- PHOTO -->
+  <div class="gift-box" onclick="openGift(3)">🌹 For You</div>
+  <div class="gift-content" id="gift3">
+    <input type="file" accept="image/*" onchange="loadPhoto(event)">
+    <br>
+    <img id="photo" class="photo">
+    <div class="bouquet">💐💐💐</div>
+  </div>
+
+</div>
+
+<!-- CUSTOMIZATION -->
+<div class="controls">
+  <p>🎨 Customize</p>
+  Accent Color:
+  <input type="color" onchange="changeColor(this.value)">
+  <br><br>
+  Background Image:
+  <input type="file" accept="image/*" onchange="changeBg(event)">
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+let scale = 1;
+
+// NO runs away
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+});
+
+// NO grows YES
+noBtn.addEventListener("click", () => {
+  scale += 0.2;
+  yesBtn.style.transform = `scale(${scale})`;
+});
+
+// YES
+yesBtn.addEventListener("click", () => {
+  document.querySelector("h1").innerText = "YAY!! 💖💘";
+  document.getElementById("gifts").style.display = "block";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  confetti();
+});
+
+// Gifts
+function openGift(n) {
+  document.getElementById("gift" + n).style.display = "block";
+}
+
+// Photo upload
+function loadPhoto(e) {
+  const img = document.getElementById("photo");
+  img.src = URL.createObjectURL(e.target.files[0]);
+  img.style.display = "block";
+}
+
+// Change accent color
+function changeColor(color) {
+  document.documentElement.style.setProperty('--accent', color);
+}
+
+// Change background
+function changeBg(e) {
+  document.body.style.background = `url(${URL.createObjectURL(e.target.files[0])}) center/cover`;
+}
+
+// Floating hearts
+for (let i = 0; i < 25; i++) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(h);
+}
+
+// Confetti
+function confetti() {
+  for (let i = 0; i < 50; i++) {
+    const c = document.createElement("div");
+    c.className = "heart";
+    c.innerHTML = "💖";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = "25px";
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
